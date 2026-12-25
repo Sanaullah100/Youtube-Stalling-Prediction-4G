@@ -1,0 +1,88 @@
+{
+  "10": {
+    "rules": {
+      "buffer_level": {
+        "AP": 0.713,
+        "AUROC": 0.973,
+        "P": 0.718,
+        "R": 0.706,
+        "F1": 0.712,
+        "event_det": 0.971,
+        "med_lead": 7.0,
+        "fa_per_h": 10.0
+      },
+      "buffer_projection": {
+        "AP": 0.587,
+        "AUROC": 0.834,
+        "P": 0.298,
+        "R": 0.633,
+        "F1": 0.405,
+        "event_det": 0.882,
+        "med_lead": 6.5,
+        "fa_per_h": 139.8
+      }
+    },
+    "confusion": {
+      "thr": 0.118,
+      "TN": 10682,
+      "FP": 128,
+      "FN": 68,
+      "TP": 245,
+      "precision": 0.657,
+      "recall": 0.783
+    },
+    "improvement": {
+      "hybrid_AP": 0.774,
+      "radio_AP": 0.521,
+      "AP_gain": 0.239,
+      "gain_CI": [
+        0.156,
+        0.314
+      ],
+      "prob_gain_gt0": 1.0
+    }
+  },
+  "30": {
+    "rules": {
+      "buffer_level": {
+        "AP": 0.705,
+        "AUROC": 0.912,
+        "P": 0.525,
+        "R": 0.746,
+        "F1": 0.616,
+        "event_det": 0.971,
+        "med_lead": 10.0,
+        "fa_per_h": 113.8
+      },
+      "buffer_projection": {
+        "AP": 0.451,
+        "AUROC": 0.758,
+        "P": 0.049,
+        "R": 1.0,
+        "F1": 0.094,
+        "event_det": 1.0,
+        "med_lead": 15.0,
+        "fa_per_h": 13.3
+      }
+    },
+    "confusion": {
+      "thr": 0.516,
+      "TN": 10518,
+      "FP": 37,
+      "FN": 103,
+      "TP": 445,
+      "precision": 0.923,
+      "recall": 0.812
+    },
+    "improvement": {
+      "hybrid_AP": 0.871,
+      "radio_AP": 0.804,
+      "AP_gain": 0.065,
+      "gain_CI": [
+        0.022,
+        0.137
+      ],
+      "prob_gain_gt0": 1.0
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "dev_cv": {
+    "10": {
+      "network baseline": {
+        "AP_mean": 0.32,
+        "AP_std": 0.141
+      },
+      "network burst-aware": {
+        "AP_mean": 0.443,
+        "AP_std": 0.144
+      },
+      "combined baseline": {
+        "AP_mean": 0.574,
+        "AP_std": 0.027
+      },
+      "player hybrid": {
+        "AP_mean": 0.565,
+        "AP_std": 0.046
+      },
+      "combined hybrid": {
+        "AP_mean": 0.631,
+        "AP_std": 0.033
+      }
+    },
+    "30": {
+      "network baseline": {
+        "AP_mean": 0.498,
+        "AP_std": 0.081
+      },
+      "network burst-aware": {
+        "AP_mean": 0.54,
+        "AP_std": 0.079
+      },
+      "combined baseline": {
+        "AP_mean": 0.656,
+        "AP_std": 0.096
+      },
+      "player hybrid": {
+        "AP_mean": 0.685,
+        "AP_std": 0.092
+      },
+      "combined hybrid": {
+        "AP_mean": 0.697,
+        "AP_std": 0.084
+      }
+    }
+  },
+  "loro": {
+    "10": {
+      "network baseline": {
+        "AP": 0.392,
+        "AUROC": 0.96
+      },
+      "network burst-aware": {
+        "AP": 0.54,
+        "AUROC": 0.971
+      },
+      "combined baseline": {
+        "AP": 0.698,
+        "AUROC": 0.987
+      },
+      "player hybrid": {
+        "AP": 0.726,
+        "AUROC": 0.989
+      },
+      "combined hybrid": {
+        "AP": 0.731,
+        "AUROC": 0.989
+      }
+    },
+    "30": {
+      "network baseline": {
+        "AP": 0.672,
+        "AUROC": 0.963
+      },
+      "network burst-aware": {
+        "AP": 0.74,
+        "AUROC": 0.97
+      },
+      "combined baseline": {
+        "AP": 0.842,
+        "AUROC": 0.982
+      },
+      "player hybrid": {
+        "AP": 0.845,
+        "AUROC": 0.978
+      },
+      "combined hybrid": {
+        "AP": 0.85,
+        "AUROC": 0.982
+      }
+    }
+  }
+}

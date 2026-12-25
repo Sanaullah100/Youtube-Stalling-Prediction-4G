@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+results/tables/*.csv
+results/figures/*.png
+results/best_params.json
+!results/**/.gitkeep

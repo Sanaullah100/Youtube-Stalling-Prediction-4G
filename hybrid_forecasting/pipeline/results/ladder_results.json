@@ -1,0 +1,148 @@
+{
+  "10": {
+    "best_params": {
+      "n_estimators": 202,
+      "learning_rate": 0.07989341381593189,
+      "num_leaves": 21,
+      "subsample": 0.7340031622563838,
+      "colsample_bytree": 0.6268587728292193,
+      "min_child_samples": 47
+    },
+    "logistic_AP": 0.715,
+    "rows": [
+      {
+        "AP": 0.521,
+        "AUROC": 0.911,
+        "P": 0.53,
+        "R": 0.623,
+        "F1": 0.573,
+        "event_det": 0.706,
+        "med_lead": 10.0,
+        "fa_per_h": 8.7,
+        "feature_set": "network baseline",
+        "n_feat": 47
+      },
+      {
+        "AP": 0.673,
+        "AUROC": 0.94,
+        "P": 0.54,
+        "R": 0.709,
+        "F1": 0.613,
+        "event_det": 0.794,
+        "med_lead": 10.0,
+        "fa_per_h": 8.4,
+        "feature_set": "network burst-aware",
+        "n_feat": 73
+      },
+      {
+        "AP": 0.73,
+        "AUROC": 0.99,
+        "P": 0.627,
+        "R": 0.764,
+        "F1": 0.689,
+        "event_det": 0.912,
+        "med_lead": 10.0,
+        "fa_per_h": 10.0,
+        "feature_set": "combined baseline",
+        "n_feat": 65
+      },
+      {
+        "AP": 0.797,
+        "AUROC": 0.995,
+        "P": 0.64,
+        "R": 0.898,
+        "F1": 0.747,
+        "event_det": 0.941,
+        "med_lead": 10.0,
+        "fa_per_h": 10.7,
+        "feature_set": "player hybrid",
+        "n_feat": 54
+      },
+      {
+        "AP": 0.774,
+        "AUROC": 0.989,
+        "P": 0.657,
+        "R": 0.783,
+        "F1": 0.714,
+        "event_det": 0.912,
+        "med_lead": 10.0,
+        "fa_per_h": 8.4,
+        "feature_set": "combined hybrid",
+        "n_feat": 128
+      }
+    ]
+  },
+  "30": {
+    "best_params": {
+      "n_estimators": 340,
+      "learning_rate": 0.02805191914961417,
+      "num_leaves": 48,
+      "subsample": 0.6266127712794092,
+      "colsample_bytree": 0.744956808814845,
+      "min_child_samples": 65
+    },
+    "logistic_AP": 0.763,
+    "rows": [
+      {
+        "AP": 0.804,
+        "AUROC": 0.945,
+        "P": 0.911,
+        "R": 0.653,
+        "F1": 0.761,
+        "event_det": 0.765,
+        "med_lead": 17.5,
+        "fa_per_h": 1.3,
+        "feature_set": "network baseline",
+        "n_feat": 47
+      },
+      {
+        "AP": 0.835,
+        "AUROC": 0.967,
+        "P": 0.894,
+        "R": 0.786,
+        "F1": 0.837,
+        "event_det": 0.882,
+        "med_lead": 13.5,
+        "fa_per_h": 2.9,
+        "feature_set": "network burst-aware",
+        "n_feat": 73
+      },
+      {
+        "AP": 0.855,
+        "AUROC": 0.979,
+        "P": 0.904,
+        "R": 0.808,
+        "F1": 0.854,
+        "event_det": 0.941,
+        "med_lead": 12.5,
+        "fa_per_h": 3.6,
+        "feature_set": "combined baseline",
+        "n_feat": 65
+      },
+      {
+        "AP": 0.859,
+        "AUROC": 0.967,
+        "P": 0.91,
+        "R": 0.814,
+        "F1": 0.859,
+        "event_det": 0.941,
+        "med_lead": 12.5,
+        "fa_per_h": 3.2,
+        "feature_set": "player hybrid",
+        "n_feat": 54
+      },
+      {
+        "AP": 0.871,
+        "AUROC": 0.977,
+        "P": 0.923,
+        "R": 0.812,
+        "F1": 0.864,
+        "event_det": 0.941,
+        "med_lead": 12.5,
+        "fa_per_h": 2.3,
+        "feature_set": "combined hybrid",
+        "n_feat": 128
+      }
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+column,role
+row_id,metadata / evaluation only
+session_id,metadata / evaluation only
+segment,metadata / evaluation only
+recording_id,metadata / evaluation only
+day_index,metadata / evaluation only
+elapsed_segment_s,metadata / evaluation only
+State,metadata / evaluation only
+buffering_onset,metadata / evaluation only
+split,metadata / evaluation only
+eligible_10s,metadata / evaluation only
+target_10s,metadata / evaluation only
+event_id_10s,metadata / evaluation only
+lead_time_10s,metadata / evaluation only
+eligible_30s,metadata / evaluation only
+target_30s,metadata / evaluation only
+event_id_30s,metadata / evaluation only
+lead_time_30s,metadata / evaluation only
+RSRP (dBm)__now,network radio feature
+RSRP (dBm)__mean5,network radio feature
+RSRP (dBm)__min10,network radio feature
+RSRP (dBm)__mean10,network radio feature
+RSRP (dBm)__delta5,network radio feature
+RSRP (dBm)__std10,network radio feature
+RSRQ (dB)__now,network radio feature
+RSRQ (dB)__mean5,network radio feature
+RSRQ (dB)__min10,network radio feature
+RSRQ (dB)__mean10,network radio feature
+RSRQ (dB)__delta5,network radio feature
+RSRQ (dB)__std10,network radio feature
+CQI__now,network radio feature
+CQI__mean5,network radio feature
+CQI__min10,network radio feature
+CQI__mean10,network radio feature
+CQI__delta5,network radio feature
+CQI__std10,network radio feature
+SINR (dB)__now,network radio feature
+SINR (dB)__mean5,network radio feature
+SINR (dB)__min10,network radio feature
+SINR (dB)__mean10,network radio feature
+SINR (dB)__delta5,network radio feature
+SINR (dB)__std10,network radio feature
+DL (kbps)__now,network radio feature
+DL (kbps)__mean5,network radio feature
+DL (kbps)__min10,network radio feature
+DL (kbps)__mean10,network radio feature
+DL (kbps)__delta5,network radio feature
+DL (kbps)__std10,network radio feature
+UL (kbps)__now,network radio feature
+UL (kbps)__mean5,network radio feature
+UL (kbps)__min10,network radio feature
+UL (kbps)__mean10,network radio feature
+UL (kbps)__delta5,network radio feature
+UL (kbps)__std10,network radio feature
+Buffer ahead (s)__now,player / QoE feature
+Buffer ahead (s)__mean5,player / QoE feature
+Buffer ahead (s)__min10,player / QoE feature
+Buffer ahead (s)__mean10,player / QoE feature
+Buffer ahead (s)__delta5,player / QoE feature
+Buffer ahead (s)__std10,player / QoE feature
+YT connection speed (kbps)__now,player / QoE feature
+YT connection speed (kbps)__mean5,player / QoE feature
+YT connection speed (kbps)__min10,player / QoE feature
+YT connection speed (kbps)__mean10,player / QoE feature
+YT connection speed (kbps)__delta5,player / QoE feature
+YT connection speed (kbps)__std10,player / QoE feature
+YT network activity (KB)__now,player / QoE feature
+YT network activity (KB)__mean5,player / QoE feature
+YT network activity (KB)__min10,player / QoE feature
+YT network activity (KB)__mean10,player / QoE feature
+YT network activity (KB)__delta5,player / QoE feature
+YT network activity (KB)__std10,player / QoE feature
+cell_changes10,network radio feature
+Tech_4G,network radio feature
+Tech_3G,network radio feature
+Tech_2G,network radio feature
+Band_B1,network radio feature
+Band_B3,network radio feature
+Band_B20,network radio feature
+Band_B41,network radio feature
+Band_B8,network radio feature
+Band_B7,network radio feature
+Band_B28,network radio feature
+DL (kbps)__idle_age,burst-aware traffic feature
+DL (kbps)__zero_fraction5,burst-aware traffic feature
+DL (kbps)__burst_mean5,burst-aware traffic feature
+DL (kbps)__burstwindow_mean5,burst-aware traffic feature
+DL (kbps)__zero_fraction15,burst-aware traffic feature
+DL (kbps)__burst_mean15,burst-aware traffic feature
+DL (kbps)__burstwindow_mean15,burst-aware traffic feature
+DL (kbps)__zero_fraction30,burst-aware traffic feature
+DL (kbps)__burst_mean30,burst-aware traffic feature
+DL (kbps)__burstwindow_mean30,burst-aware traffic feature
+DL (kbps)__zero_fraction60,burst-aware traffic feature
+DL (kbps)__burst_mean60,burst-aware traffic feature
+DL (kbps)__burstwindow_mean60,burst-aware traffic feature
+UL (kbps)__idle_age,burst-aware traffic feature
+UL (kbps)__zero_fraction5,burst-aware traffic feature
+UL (kbps)__burst_mean5,burst-aware traffic feature
+UL (kbps)__burstwindow_mean5,burst-aware traffic feature
+UL (kbps)__zero_fraction15,burst-aware traffic feature
+UL (kbps)__burst_mean15,burst-aware traffic feature
+UL (kbps)__burstwindow_mean15,burst-aware traffic feature
+UL (kbps)__zero_fraction30,burst-aware traffic feature
+UL (kbps)__burst_mean30,burst-aware traffic feature
+UL (kbps)__burstwindow_mean30,burst-aware traffic feature
+UL (kbps)__zero_fraction60,burst-aware traffic feature
+UL (kbps)__burst_mean60,burst-aware traffic feature
+UL (kbps)__burstwindow_mean60,burst-aware traffic feature
+YT network activity (KB)__idle_age,burst-aware traffic feature
+YT network activity (KB)__zero_fraction5,burst-aware traffic feature
+YT network activity (KB)__burst_mean5,burst-aware traffic feature
+YT network activity (KB)__burstwindow_mean5,burst-aware traffic feature
+YT network activity (KB)__zero_fraction15,burst-aware traffic feature
+YT network activity (KB)__burst_mean15,burst-aware traffic feature
+YT network activity (KB)__burstwindow_mean15,burst-aware traffic feature
+YT network activity (KB)__zero_fraction30,burst-aware traffic feature
+YT network activity (KB)__burst_mean30,burst-aware traffic feature
+YT network activity (KB)__burstwindow_mean30,burst-aware traffic feature
+YT network activity (KB)__zero_fraction60,burst-aware traffic feature
+YT network activity (KB)__burst_mean60,burst-aware traffic feature
+YT network activity (KB)__burstwindow_mean60,burst-aware traffic feature
+buffer_delta_1,physics buffer-dynamics feature
+inferred_replenish_1,physics buffer-dynamics feature
+buffer_slope_3,physics buffer-dynamics feature
+buffer_replenish_3,physics buffer-dynamics feature
+buffer_time_to_empty_3,physics buffer-dynamics feature
+buffer_deficit_3,physics buffer-dynamics feature
+buffer_slope_5,physics buffer-dynamics feature
+buffer_replenish_5,physics buffer-dynamics feature
+buffer_time_to_empty_5,physics buffer-dynamics feature
+buffer_deficit_5,physics buffer-dynamics feature
+buffer_slope_10,physics buffer-dynamics feature
+buffer_replenish_10,physics buffer-dynamics feature
+buffer_time_to_empty_10,physics buffer-dynamics feature
+buffer_deficit_10,physics buffer-dynamics feature
+buffer_slope_20,physics buffer-dynamics feature
+buffer_replenish_20,physics buffer-dynamics feature
+buffer_time_to_empty_20,physics buffer-dynamics feature
+buffer_deficit_20,physics buffer-dynamics feature
+buffer_slope_30,physics buffer-dynamics feature
+buffer_replenish_30,physics buffer-dynamics feature
+buffer_time_to_empty_30,physics buffer-dynamics feature
+buffer_deficit_30,physics buffer-dynamics feature
+buffer_vs_idle,physics buffer-dynamics feature
+buffer_vs_yt_idle,physics buffer-dynamics feature

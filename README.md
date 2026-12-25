@@ -22,7 +22,7 @@ richer dataset that pushes the task forward to genuine early warning.*
 
 ---
 
-## What this is:
+## What this is
 
 Streaming video is the dominant use of mobile networks, and mid-playback
 rebuffering is the most damaging factor for quality of experience. This project
@@ -37,7 +37,7 @@ device-based; no operator network-side systems or privileged data were used.
 
 ---
 
-## Repository layout:
+## Repository layout
 
 ```
 .
