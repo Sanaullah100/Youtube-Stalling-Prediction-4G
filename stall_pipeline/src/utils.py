@@ -7,10 +7,10 @@ import matplotlib.pyplot as plt
 
 import config
 
-# ---- house style (matches the dissertation figures) ------------------------
-NAVY = "#1F3864"; MID = "#6E8CB5"; CORAL = "#B5551F"; TEAL = "#2E7D6B"; GREY = "#595959"
-plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#CCCCCC",
-                     "axes.titlecolor": NAVY, "savefig.facecolor": "white"})
+# ---- plain academic style (default matplotlib colour cycle) -----------------
+NAVY = "C0"; MID = "C1"; CORAL = "C3"; TEAL = "C2"; GREY = "0.4"
+plt.rcParams.update({"font.size": 9, "axes.titlecolor": "black",
+                     "savefig.facecolor": "white"})
 
 
 def set_seed(seed: int = config.SEED):

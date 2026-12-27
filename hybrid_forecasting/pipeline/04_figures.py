@@ -21,7 +21,7 @@ import os, sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__fi
 import _common as C
 
 warnings.filterwarnings("ignore")
-NAVY, MID, RED, GREY = "#1F3864", "#8FAADC", "#C0392B", "#7F7F7F"
+NAVY, MID, RED, GREY = "C1", "C0", "#C0392B", "0.5"
 
 
 def main():
@@ -42,7 +42,7 @@ def main():
         ax.text(i + w/2, b + .02, f"{b:.2f}", ha="center", fontsize=7)
     ax.set_xticks(x); ax.set_xticklabels(labels, fontsize=8)
     ax.set_ylabel("Average Precision"); ax.set_ylim(0, 1); ax.legend(); ax.grid(alpha=.25, axis="y")
-    ax.set_title("Contribution ladder: AP by feature layer", color=NAVY)
+    ax.set_title("Contribution ladder: AP by feature layer")
     fig.tight_layout(); fig.savefig(C.RESULTS / "fig_ladder_ap.png", dpi=150); plt.close(fig)
 
     for H in C.HORIZONS:
@@ -63,20 +63,20 @@ def main():
                     label=f"{lab} (AP={average_precision_score(yte, sc):.3f})")
         ax.axhline(yte.mean(), color=GREY, ls=":", lw=1, label=f"Prevalence ({yte.mean():.3f})")
         ax.set_xlabel("Recall"); ax.set_ylabel("Precision"); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
-        ax.legend(fontsize=8); ax.grid(alpha=.25); ax.set_title(f"Precision-Recall ({H}s)", color=NAVY)
+        ax.legend(fontsize=8); ax.grid(alpha=.25); ax.set_title(f"Precision-Recall ({H}s)")
         fig.tight_layout(); fig.savefig(C.RESULTS / f"fig_pr_{H}.png", dpi=150); plt.close(fig)
 
         # confusion matrix
         c = analysis[str(H)]["confusion"]
         cm = np.array([[c["TN"], c["FP"]], [c["FN"], c["TP"]]])
-        fig, ax = plt.subplots(figsize=(4, 3.5)); ax.imshow(cm, cmap="Blues")
+        fig, ax = plt.subplots(figsize=(4, 3.5)); ax.imshow(cm, cmap="Greys")
         for i in range(2):
             for j in range(2):
                 ax.text(j, i, f"{cm[i, j]:,}", ha="center", va="center", fontweight="bold",
-                        color="white" if cm[i, j] > cm.max() / 2 else NAVY)
+                        color="white" if cm[i, j] > cm.max() / 2 else "black")
         ax.set_xticks([0, 1]); ax.set_xticklabels(["No stall", "Stall"])
         ax.set_yticks([0, 1]); ax.set_yticklabels(["No stall", "Stall"])
-        ax.set_xlabel("Predicted"); ax.set_ylabel("Actual"); ax.set_title(f"Hybrid confusion ({H}s)", color=NAVY)
+        ax.set_xlabel("Predicted"); ax.set_ylabel("Actual"); ax.set_title(f"Hybrid confusion ({H}s)")
         fig.tight_layout(); fig.savefig(C.RESULTS / f"fig_cm_{H}.png", dpi=150); plt.close(fig)
         print(f"H={H}s figures written")
     print("Saved figures to results/")
