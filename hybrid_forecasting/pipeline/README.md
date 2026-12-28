@@ -21,8 +21,8 @@ hybrid_forecasting/
 ├── DATA_DICTIONARY.md                             # full dataset documentation
 └── pipeline/                                      # ← this folder
     ├── YouTube_Buffering_Dataset_and_Formulas.ipynb   # how the dataset was generated (needs the private raw logs)
-    ├── _common.py                 # shared helpers (paths, splits, metrics, feature ladder)
-    ├── 01_contribution_ladder.py  # tune LightGBM + evaluate every feature layer + logistic comparator
+    ├── _common.py                 # shared helpers (paths, splits, metrics, feature configurations)
+    ├── 01_contribution_ladder.py  # tune LightGBM + evaluate each alternative feature-set configuration + logistic comparator
     ├── 02_confusion_significance.py  # rule baselines, confusion matrix, bootstrap CI on the improvement
     ├── 03_robustness_cv.py        # development chronological CV + leave-one-recording-out CV
     ├── 04_figures.py              # all figures
@@ -76,10 +76,19 @@ reference outputs; the scripts overwrite them on each run.
   the **development cross-validation and leave-one-recording-out** results in
   `03_robustness_cv.py` are reported as the uncontaminated estimates alongside it.
 
-## Contribution ladder
+## Alternative feature-set configurations
 
-Results are presented as an open ladder so the marginal value of each feature
-family is visible: **radio → +burst-aware traffic → +player/QoE → +physics buffer
-dynamics**. The buffer-dynamics family is partly mechanical (a stall *is* the
-buffer emptying), which the ladder makes explicit rather than hiding inside a
-single full-hybrid number.
+Results are presented as a set of **alternative feature-set configurations**
+(network baseline; network + traffic; network + player; player + buffer; and the
+full hybrid of all four families). These configurations are **not nested**, so
+the feature counts are non-monotonic and the comparison shows how configurations
+perform relative to one another — it does **not** isolate each family's
+independent marginal contribution, which would require a strictly cumulative
+ablation. The paired bootstrap tests only the full hybrid against the network
+baseline. The buffer-dynamics family is partly mechanical (a stall *is* the
+buffer emptying); this is noted as a theoretical interpretation rather than a
+decomposition the design establishes.
+
+(The script is named `01_contribution_ladder.py` and writes `ladder_results.json`
+/ `fig_ladder_ap.png` for filename continuity; "ladder" there is a legacy label
+for these alternative feature-set configurations.)

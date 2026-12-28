@@ -9,6 +9,9 @@ from pathlib import Path
 # Paths  (EDIT DATA_ROOT to point at your 4G recordings folder)
 # ---------------------------------------------------------------------------
 DATA_ROOT   = Path("data/raw")  # EDIT: point this at your local folder of raw 4G recordings
+# Published anonymised CSV used automatically when no raw zips are found under
+# DATA_ROOT, so the pipeline is runnable from the public release.
+DATA_CSV    = Path(__file__).resolve().parent.parent / "data" / "combined_timeline_anonymised.csv"
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
 TABLES_DIR  = RESULTS_DIR / "tables"
 FIGURES_DIR = RESULTS_DIR / "figures"
@@ -50,7 +53,7 @@ N_TRIALS = 30
 N_FOLDS  = 4
 
 # ---------------------------------------------------------------------------
-# Lead-time / pre-stall (RQ5)
+# Lead-time / pre-stall (RQ4)
 # ---------------------------------------------------------------------------
 HORIZONS      = [3, 5, 10]  # "buffering within next N seconds"
 TARGET_RECALL = 0.80        # for Precision@Recall

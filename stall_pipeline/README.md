@@ -9,7 +9,16 @@ explainability, and pre-stall lead-time analysis.
 
 ## What it does
 
-Running `run_all.py` regenerates every result in the dissertation:
+Running `run_all.py` reproduces the dissertation's Track-1 results. It uses the
+raw recordings when `DATA_ROOT` contains them, and otherwise falls back
+automatically to the published anonymised CSV, so it runs from the public
+release. (Exact p-values and frozen operating points depend on library versions;
+the reported conclusions are stable.)
+
+Research-question numbers below follow the final dissertation (RQ1–RQ4 for this
+detection track; the hybrid-forecasting RQ5 lives in `hybrid_forecasting/`).
+Output-file prefixes keep their original names for continuity — the mapping is
+noted in the table.
 
 | Research question | Output |
 |---|---|
@@ -19,8 +28,8 @@ Running `run_all.py` regenerates every result in the dissertation:
 | Physics-informed features — full vs full+physics (Shannon capacity, z-score, slope); confusion matrices | `results/tables/physics_feature_comparison`, `confusion_counts`; `figures/cm_*` |
 | EDA — buffering rate vs slope and z-score of SINR / RSRP | `results/figures/eda_slope_buffering`, `eda_zscore_buffering` |
 | EDA — empirical Shannon check: buffering vs SINR level and Shannon capacity | `results/figures/eda_shannon_validation` |
-| RQ4 — temporal features vs instantaneous (t-1) | `results/tables/rq4_*` |
-| RQ5 — pre-stall lead-time, Precision@Recall=0.8 | `results/tables/rq5_*`, `figures/rq5_*` |
+| RQ3 — temporal features vs instantaneous (t-1) | `results/tables/rq4_*` *(legacy prefix)* |
+| RQ4 — pre-stall lead-time: retrospective Precision@Recall=0.8, **plus** episode-level early warning at independently frozen per-horizon thresholds (episode recall, median lead + IQR, false-alert seconds/hour) | `results/tables/rq5_*`, `figures/rq5_*` *(legacy prefix)* |
 | Error analysis & sensitivity | `results/tables/err_*`, `sensitivity_*` |
 
 ## Install
@@ -32,7 +41,10 @@ pip install -r requirements.txt
 
 ## Configure & run
 
-1. Edit `DATA_ROOT` in `config.py` to point at your recordings folder.
+1. To run on the raw recordings, edit `DATA_ROOT` in `config.py` to point at your
+   recordings folder. To reproduce from the public release, do nothing — when no
+   zips are found under `DATA_ROOT`, the pipeline loads the published anonymised
+   CSV at `config.DATA_CSV` automatically.
 2. Run the whole pipeline:
 
 ```bash
@@ -58,7 +70,7 @@ Individual stages can also be run alone, e.g. `python -m src.data_loader`.
 - **Physics-informed features** — a Shannon spectral-efficiency signal from SINR
   (`CAP = log2(1 + 10^(SINR/10))`), plus per-KPI z-score (standardised deviation of the
   latest value from its recent baseline) and slope (per-second rate of change), all
-  leakage-safe. They are kept separate from the base set, so RQ1-RQ5 reproduce exactly;
+  leakage-safe. They are kept separate from the base set, so the main results reproduce;
   a dedicated section compares `full` vs `full + physics` (re-tuned for fairness) and reports
   whether precision improves, with confusion matrices for both. The slope-vs-buffering EDA
   figure shows stall rate rising as SINR/RSRP fall.
@@ -95,9 +107,9 @@ src/
   model.py           Stage 4  XGBoost + Optuna tuning
   logistic.py        Stage 4b logistic-regression comparator (RQ1 baseline + RQ2b importance)
   physics.py         Stage 4c physics-informed features comparison, slope-vs-buffering EDA, confusion matrix
-  evaluate.py        Stage 5  metrics, Precision@Recall, Wilcoxon
+  evaluate.py        Stage 5  metrics, Precision@Recall, session-aligned Wilcoxon
   explain.py         Stage 6  SHAP (RQ2)
-  leadtime.py        Stage 7  pre-stall models (RQ5)
+  leadtime.py        Stage 7  pre-stall models (RQ4): frozen per-horizon thresholds, median lead, false-alert/h
   error_analysis.py  Stage 8  false alerts, threshold & feature-subset sensitivity
   anonymize.py       privacy step for data release
 results/             tables/ and figures/ (generated)

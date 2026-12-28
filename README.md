@@ -3,8 +3,12 @@
 Predicting YouTube playback stalls (rebuffering) from **device-side** 4G/LTE
 measurements, using gradient boosting and explainable AI. This repository
 accompanies an MSc dissertation (University of Hull) and contains a **new,
-self-collected dataset** and **fully reproducible analysis pipelines** that
-regenerate every result in the dissertation from the published data.
+self-collected dataset** and **analysis pipelines** that reproduce the
+dissertation's results from the published anonymised data. The raw drive-test
+recordings (which contain GPS and cell identifiers) are not distributed; both
+pipelines run on the released anonymised files. Exact p-values and frozen
+operating points depend on library versions, but the reported conclusions are
+stable.
 
 **Repository:** https://github.com/Sanaullah100/Youtube-Stalling-Prediction-4G
 
@@ -51,7 +55,7 @@ device-based; no operator network-side systems or privileged data were used.
 │   │   ├── Updated_Buffering_Dataset_anonymised.csv   # 145 cols (69,567 rows)
 │   │   ├── feature_sets.json
 │   │   └── column_dictionary.csv
-│   ├── pipeline/                            # Track 2 pipeline (LightGBM forecasting ladder) — see its README
+│   ├── pipeline/                            # Track 2 pipeline (LightGBM; alternative feature-set configurations) — see its README
 │   │   ├── _common.py  01..04 scripts  requirements.txt  README.md
 │   │   ├── YouTube_Buffering_Dataset_and_Formulas.ipynb
 │   │   └── results/                         # reference JSON + figures
@@ -109,12 +113,12 @@ pip install -r requirements.txt
 python run_all.py          # writes tables & figures to stall_pipeline/results/
 ```
 
-**Track 2 — hybrid forecasting (LightGBM contribution ladder):**
+**Track 2 — hybrid forecasting (LightGBM; alternative feature-set configurations):**
 
 ```bash
 cd hybrid_forecasting/pipeline
 pip install -r requirements.txt
-python 01_contribution_ladder.py      # tune + evaluate the radio→+traffic→+player→+buffer ladder
+python 01_contribution_ladder.py      # tune + evaluate the alternative feature-set configurations
 python 02_confusion_significance.py   # rule baselines, confusion matrix, bootstrap CI
 python 03_robustness_cv.py            # development CV + leave-one-recording-out
 python 04_figures.py                  # all figures
@@ -138,7 +142,9 @@ with no configuration. See each pipeline's own `README.md` for details.
 
 - Does enriching device-side radio KPIs with **burst-aware traffic**, **player/QoE**
   and **physics buffer-dynamics** features enable reliable **10 s / 30 s early
-  warning**, and how much does each family contribute (the contribution ladder)?
+  warning**, and how do alternative feature-set configurations compare? (The
+  configurations are not nested, so they are compared rather than used to isolate
+  each family's independent marginal contribution.)
 - Is the improvement statistically significant, and does it hold under
   recording-independent (leave-one-recording-out) evaluation?
 
