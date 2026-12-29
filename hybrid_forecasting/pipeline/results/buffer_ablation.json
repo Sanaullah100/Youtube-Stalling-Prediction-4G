@@ -1,0 +1,109 @@
+{
+  "buffer_features_removed": 30,
+  "buffer_feature_names": [
+    "Buffer ahead (s)__now",
+    "Buffer ahead (s)__mean5",
+    "Buffer ahead (s)__min10",
+    "Buffer ahead (s)__mean10",
+    "Buffer ahead (s)__delta5",
+    "Buffer ahead (s)__std10",
+    "buffer_delta_1",
+    "inferred_replenish_1",
+    "buffer_slope_3",
+    "buffer_replenish_3",
+    "buffer_time_to_empty_3",
+    "buffer_deficit_3",
+    "buffer_slope_5",
+    "buffer_replenish_5",
+    "buffer_time_to_empty_5",
+    "buffer_deficit_5",
+    "buffer_slope_10",
+    "buffer_replenish_10",
+    "buffer_time_to_empty_10",
+    "buffer_deficit_10",
+    "buffer_slope_20",
+    "buffer_replenish_20",
+    "buffer_time_to_empty_20",
+    "buffer_deficit_20",
+    "buffer_slope_30",
+    "buffer_replenish_30",
+    "buffer_time_to_empty_30",
+    "buffer_deficit_30",
+    "buffer_vs_idle",
+    "buffer_vs_yt_idle"
+  ],
+  "10": {
+    "radio_traffic_no_player_no_buffer": {
+      "AP": 0.673,
+      "AUROC": 0.94,
+      "P": 0.54,
+      "R": 0.709,
+      "F1": 0.613,
+      "event_det": 0.794,
+      "med_lead": 10.0,
+      "fa_per_h": 8.4,
+      "n_feat": 73
+    },
+    "full_minus_buffer": {
+      "AP": 0.664,
+      "AUROC": 0.938,
+      "P": 0.538,
+      "R": 0.856,
+      "F1": 0.661,
+      "event_det": 0.941,
+      "med_lead": 10.0,
+      "fa_per_h": 9.4,
+      "n_feat": 98
+    },
+    "full_hybrid": {
+      "AP": 0.774,
+      "AUROC": 0.989,
+      "P": 0.656,
+      "R": 0.78,
+      "F1": 0.712,
+      "event_det": 0.912,
+      "med_lead": 10.0,
+      "fa_per_h": 8.4,
+      "n_feat": 128
+    },
+    "buffer_marginal_AP": 0.11,
+    "player_qoe_marginal_AP": -0.009
+  },
+  "30": {
+    "radio_traffic_no_player_no_buffer": {
+      "AP": 0.835,
+      "AUROC": 0.967,
+      "P": 0.894,
+      "R": 0.786,
+      "F1": 0.837,
+      "event_det": 0.882,
+      "med_lead": 13.5,
+      "fa_per_h": 2.9,
+      "n_feat": 73
+    },
+    "full_minus_buffer": {
+      "AP": 0.845,
+      "AUROC": 0.964,
+      "P": 0.851,
+      "R": 0.834,
+      "F1": 0.842,
+      "event_det": 0.971,
+      "med_lead": 12.0,
+      "fa_per_h": 3.6,
+      "n_feat": 98
+    },
+    "full_hybrid": {
+      "AP": 0.871,
+      "AUROC": 0.977,
+      "P": 0.923,
+      "R": 0.812,
+      "F1": 0.864,
+      "event_det": 0.941,
+      "med_lead": 12.5,
+      "fa_per_h": 2.3,
+      "n_feat": 128
+    },
+    "buffer_marginal_AP": 0.026,
+    "player_qoe_marginal_AP": 0.01
+  }
+}
